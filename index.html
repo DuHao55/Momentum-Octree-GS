@@ -1,0 +1,433 @@
+<!DOCTYPE html lang="en">
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Research on 3D Reconstruction Algorithm for Concrete Bridge Piers Based on Octree-GS Under the Climbing Robot Platform">
+  <meta name="keywords" content="3D Reconstruction, Octree-GS, Climbing Robot">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>面向三维高斯泼溅的桥墩表观重建与病害可视化技术</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="./static/css/bootstrap-4.4.1.css">
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/icon.png">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+  
+  <link rel="stylesheet" href="./static/css/dics.original.css">
+  <script src="./static/js/event_handler.js"></script>
+  <script src="./static/js/dics.original.js"></script>
+  <script src="./static/js/video-comparison.js"></script>
+
+  <style>
+        .container {
+            width: 80%; /* 或者根据需要设置为其他宽度 */
+            margin: auto; /* 居中显示 */
+        }
+
+        .responsive-video {
+            width: 45%; /* 视频宽度为容器的 100% */
+            height: auto; /* 高度自动调整以保持宽高比 */
+        }
+    </style>
+
+    <style>
+        .fixed-size-video {
+            width: 940px; /* 设置视频的固定宽度 */
+            height: auto; /* 设置视频的固定高度 */
+        }
+    </style>
+
+    <style>
+        .fixed-size-video-small {
+            width: 50%; /* 设置视频的固定宽度 */
+            height: auto; /* 设置视频的固定高度 */
+        }
+        .rounded-corners {
+    border-radius: 10px; /* 设置圆角的大小 */
+  }
+    </style>
+    <style>
+        .video-container {
+            height: 600px; /* 统一设置视频高度 */
+            width: auto;   /* 宽度自适应 */
+        }
+    </style>
+    <style>
+        .video-container {
+            display: flex;         /* 使用 flexbox 布局 */
+            justify-content: center; /* 水平居中 */
+        }
+        .video-container video {
+            width: 30%;           /* 每个视频宽度占容器的30% */
+            margin: 10px;          /* 视频之间的间隔 */
+        }
+    </style>
+
+<style>
+  .video-row {
+    display: flex;
+    justify-content: center; /* 可以改为 center 使得视频在行中居中space-around */
+    margin-bottom: 20px; /* 行与行之间的间距 */
+  }
+
+  .fixed-size-video-small {
+    width: 33%; /* 设置视频的固定宽度 */
+            height: auto; /* 设置视频的固定高度 */
+  }
+  .fixed-size-video-small-two {
+    width: 800px; /* 设置视频的固定宽度 */
+            height: auto; /* 设置视频的固定高度 */
+  }
+  .fixed-size-video-small-three {
+    width: 1340px; /* 设置视频的固定宽度 */
+            height: auto; /* 设置视频的固定高度 */
+  }
+  
+  /* 可能需要调整的样式 */
+  @media screen and (max-width: 768px) {
+    /* 在较小屏幕上，让视频堆叠而不是并排 */
+    .video-row {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<style>
+        .text-container {
+            max-width: 1070px; /* 限制文本容器的最大宽度 */
+            margin: 0 auto;    /* 居中文本容器 */
+            padding: 20px;     /* 为容器添加一些内边距 */
+        }
+        
+    </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-2 publication-title">面向三维高斯泼溅的桥墩表观重建与病害可视化技术</h1>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+</section>
+
+
+
+
+<!--<section class="hero">-->
+<!--  <div class="hero-body">-->
+<!--    <div class="container is-max-desktop">-->
+<!--      <div class="columns is-centered">-->
+<!--        <div class="column has-text-centered">-->
+<!--          <h1 class="title is-2 publication-title">Research on 3D Reconstruction Algorithm for Concrete Bridge Piers Based on Octree-GS Under the Climbing Robot Platform</h1>-->
+<!--          <div class="is-size-5 publication-authors">-->
+<!--            <span class="author-block"><a href="https://orcid.org/0000-0002-1080-0031">Hao Du*</a><sup>1,2</sup>,</span>-->
+<!--            <span class="author-block"><a href="https://orcid.org/0000-0002-0389-7533"> Huifeng Wang*</a><sup>1,2</sup>,</span>-->
+<!--            <span class="author-block"><a href="https://orcid.org/0009-0001-3318-8471"> Zefeng Pan</a><sup>1,2</sup>,</span>-->
+<!--            <span class="author-block"><a href="https://orcid.org/0000-0002-7646-494X"> Yunmei Jiao</a><sup>1,2</sup>,</span>-->
+<!--            <span class="author-block"><a href="https://orcid.org/0000-0002-8296-2224"> Rong Gao</a><sup>1,2</sup>,</span>-->
+<!--            <span class="author-block"><a href="https://orcid.org/0000-0002-7358-2465"> He Huang</a><sup>1,2</sup>,</span>-->
+<!--          </div>-->
+
+<!--          <div class="is-size-5 publication-authors">-->
+<!--            <span class="author-block"><sup>1</sup> School of Electronic & Control Engineering Chang’an University, Xi’an, 710064, China</span>, -->
+<!--            <span class="author-block"><sup>2</sup> Engineering Research Center of Vehicle-road Integration Perception and Intelligent Control, Universities of Shaanxi Province, Xi’an, 710064, China</span>-->
+<!--          </div>-->
+
+<!--        -->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+<!-- -->
+<!--</section>-->
+
+<section class="hero teaser">
+
+  <div class="columns is-centered has-text-centered">
+    <div class="column is-four-fifths">
+      <div class="text-container">
+        <p style="font-size:22px;">
+        TL;DR: 我们研制了墩柱结构表观病害视觉扫描攀爬作业机器人系统，用于桥墩表观全域图像的获取，以便后续开展桥墩表观的病害检测和三维重建。
+          <!-- Our model dynamically selects the appropriate level from the set of multi-resolution anchor points, ensuring <b>consistent</b> rendering performance with adaptive LOD adjustments while maintaining <b>high-fidelity</b> rendering. -->
+        </p>
+      </div>
+      <div class="content has-text-centered" style="width: 60%; margin: auto;">
+        <img src="./static/images/robot.png"> 
+      </div>
+
+
+      <div class="text-container">
+        <p style="font-size:22px; width: 95%; margin: auto;">
+          基于此，我们提出了一种基于Momentum-GS的桥墩三维重建算法，该算法实现了SOTA性能并支持实时渲染，并实现了病害结果的三维可视化，为桥梁数字化检测和数字孪生基础生成提供了一种高效的技术解决方案。
+        </p>  
+      </div>
+    </div>
+  </div>
+
+  <br><br>
+
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <div class="hero-body">
+          <h2 class="title is-3">摘 要</h2>
+          <div class="content has-text-justified">
+            <p style="font-size:18px;">
+              桥墩的高精度三维重建在桥梁数字化巡检与数字孪生中具有重要意义。针对传统3DGS算法在大规模桥墩场景三维重建中
+              无法并行训练、效率低下等局限性，本研究提出了一种新颖的基于Momentum-GS的桥墩三维重建算法：Momentum-Octree-GS。
+              该算法创新性的将八叉树结构与细节层次（LOD）引入Momentum-GS中，不仅实现了高效的并行训练，同时还显著提升了模型的渲染性能。
+              实验结果表明，在3个桥墩数据集上我们提出的算法表现出SOTA的性能，真实还原出了桥墩表面的几何形状与病害分布情况，
+              为桥梁的数字化巡检与数字孪生底座的生成提供了高效的技术解决方案。
+            </p>
+          </div>
+        </div>  
+      </div>
+    </div>
+  </div>
+
+
+  <br><br>
+
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <div class="hero-body">
+          <h2 class="title is-3">方法概述</h2>
+          <img src="./static/images/pipeline.png"> 
+          <div class="content has-text-justified">
+            <p style="margin-top: 30px; font-size:18px;">
+                <b> 基于Momentum-GS的桥墩表观三维重建算法概述: </b>本算法为了实现区块与GPU的数量限制解耦，将一个大规模场景划分成N个区块，
+              周期性地从N个区块中采样K个区块，并将它们分布在K个GPU上。为了实现算法的高效渲染，我们对桥墩三维场景进行八叉树结构体素化划分，
+              根据观察距离和场景复杂度自适应地从八叉树中查询对应的LOD层级，并选择符合要求的锚点参与渲染。
+              为了增强区块之间的一致性，我们引入了场景动量自蒸馏，使用动量更新的教师高斯解码器为每个区块共享的学生高斯解码器提供一致的全局指导。
+              此外，我们还引入了重建引导的区块加权，根据重建质量调整每个区块的权重，使共享的学生高斯解码器能够优先处理表现不佳的区块，增强全局一致性，并防止收敛到局部最小值。
+            </p>
+          </div>
+        </div>  
+      </div>
+    </div>
+  </div>
+
+  <br><br>
+
+  <div class="columns is-centered ">
+    <div class="column is-full-width">
+      <h2 class="title is-3 has-text-centered" style="margin-bottom: 40px">实验结果</h2>
+    </div>
+  </div>
+
+</section>
+
+
+<section class="hero is-light is-small">
+  <div class="hero-body">
+    <div class="container" style="text-align:center">
+      <strong><p style="font-size:18px; padding-top: 10px;"> 
+         本文所提出的3D重建算法在3个桥墩数据集上达到了最先进的性能，能够准确地重建桥墩表面的几何形状和损伤分布。
+         此外，即使在消费级GPU（RTX 4060Ti）上，模型也能实现每秒大于30帧的渲染速度，使工程师能够实时查看桥墩任何区域的表观病害状况。
+        <br> <br>
+      <div class="video-row">
+        <video class="fixed-size-video-small rounded-corners" poster="" id="PART1" autoplay controls muted loop playsinline>
+          <source src="./static/images/video/1.mp4" type="video/mp4">
+        </video>
+        <div style="padding-right: 40px;"></div>
+        <video class="fixed-size-video-small rounded-corners" poster="" id="PART2" autoplay controls muted loop playsinline>
+          <source src="./static/images/video/2.mp4" type="video/mp4">
+        </video>
+        <div style="padding-right: 10px;"></div>
+      </div>
+      <div class="video-row">
+        <div class="fixed-size-video-small rounded-corners" style="padding-right: 40px; margin-top: -10px;">
+          <b> 病害叠加后稀疏点云查看 </b>
+        </div>
+        <div class="fixed-size-video-small rounded-corners" style="padding-left: 40px;margin-top: -10px;">
+           <b> 神经高斯结果查看（泼溅比例为0%） </b>
+        </div>
+      </div>
+      <div class="video-row">
+        <video class="fixed-size-video-small rounded-corners" poster="" id="PART3" autoplay controls muted loop playsinline>
+          <source src="./static/images/video/3.mp4" type="video/mp4">
+        </video>
+        <div style="padding-right: 40px;"></div>
+        <video class="fixed-size-video-small rounded-corners" poster="" id="PART4" autoplay controls muted loop playsinline>
+          <source src="./static/images/video/4.mp4" type="video/mp4">
+        </video>
+        <div style="padding-right: 10px;"></div>
+      </div>
+      <div class="video-row">
+        <div class="fixed-size-video-small rounded-corners" style="padding-right: 40px; margin-top: -10px; margin-bottom: -10px;">
+          <b>神经高斯结果查看（泼溅比例为递增）</b>
+        </div>
+        <div class="fixed-size-video-small rounded-corners" style="padding-left: 40px; margin-top: -10px; margin-bottom: -10px;">
+          <b>神经高斯结果查看（泼溅比例为100% ）</b>
+        </div>
+      </div>
+    </div>  
+  </div>
+</section>
+
+
+
+
+<section class="section">
+  <div class="hero-body" style="margin-top: -60px;">
+    <div class="container is-max-desktop" style="text-align:left">
+      <h3 class="title is-4">与基线模型性能对比</h3>
+      <p style="font-size:18px; font-weight: 300;">        
+        在所有大场景下，本文所提的Momentum-Octree-GS在PSNR、SSIM与LPIPS三项指标上均优于基线模型，
+        通过并行高效训练与八叉树LOD精细建模的联合设计，
+        在桥墩整墩场景中实现了更高的重建质量与更好的工程适配性
+      </p>
+      <br>
+      <div class="content has-text-centered" style="width: 100%; margin: auto;">
+        <img src="./static/images/result_table.png"> 
+      </div>
+    </div>
+    
+    
+    <div class="container is-max-desktop" style="text-align:left; margin-top: 30px;">
+      <h3 class="title is-4">弱纹理区域的重建结果</h3>
+      <p style="font-size:18px; font-weight: 300;">    
+        Momentum-Octree-GS在处理桥墩上纹理较弱的背景区域时表现极为出色，能够更真实地重建桥墩表面的纹理。
+      </p>
+      <br>
+      <div class="content has-text-centered" style="width: 100%; margin: auto;">
+        <img src="./static/images/result1.png"> 
+      </div>
+    </div>
+    
+    <div class="container is-max-desktop" style="text-align:left; margin-top: 30px;">
+      <h3 class="title is-4">显著标识区域的重建结果</h3>
+      <p style="font-size:18px; font-weight: 300;">        
+        Momentum-Octree-GS在重建桥墩表面的显著标识区域方面表现出色，无论是边缘区域还是诸如数字之类的细微细节都能清晰呈现。
+      </p>
+      <br>
+      <div class="content has-text-centered" style="width: 100%; margin: auto;">
+        <img src="./static/images/result2.png"> 
+      </div>
+    </div>    
+    
+    <div class="container is-max-desktop" style="text-align:left; margin-top: 30px;">
+      <h3 class="title is-4">微小病害区域的重建结果</h3>
+      <p style="font-size:18px; font-weight: 300;">        
+        Momentum-Octree-GS在重建桥墩表面的细微裂缝方面表现也非常出色，能够精确地恢复宽度达到毫米级别的裂缝。
+      </p>
+      <br>
+      <div class="content has-text-centered" style="width: 100%; margin: auto;">
+        <img src="./static/images/result3.png"> 
+      </div>
+    </div>    
+    
+
+       
+    
+    <div class="container is-max-desktop" style="text-align:left; margin-top: 30px;">
+      <h3 class="title is-4">与传统MVS算法重建结果对比</h3>
+      <p style="font-size:18px; font-weight: 300;">        
+        与传统的MVS算法相比，我们提出的Momentum-Octree-GS在桥墩表面的重建效果更加清晰，尤其在修复纹理较弱的区域和边缘细节方面表现更出色。
+      </p>
+      <br>
+      <div class="content has-text-centered" style="width: 100%; margin: auto;">
+        <img src="./static/images/result_vs_mvs.png"> 
+      </div>
+    </div>    
+    
+    
+    
+    <div class="container  is-max-desktop" style="text-align:left; margin-top: 30px;">
+      <h3 class="title is-4">不同LOD层级的可视化结果</h3>
+      <p style="font-size:18px; font-weight: 300;">  
+        在LOD=K的渲染模式下，Momentum-Octree-G会将从LOD=0到LOD=K-1的所有神经高斯分布进行累积并渲染。LOD为0的神经高斯分布负责捕捉桥墩表面的粗略特征，
+        而更高LOD级别的神经高斯分布则逐步捕捉到先前遗漏的更精细的特征。
+      </p> 
+      <div class="content has-text-centered">
+        <ul class="nav nav-tabs nav-fill nav-justified" id="object-scale-recon">
+            <li class="nav-item">
+              <a class="nav-link active" onclick="objectSceneEvent(0)">图像1</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="objectSceneEvent(1)">图像2</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="objectSceneEvent(2)">图像3</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="objectSceneEvent(3)">图像4</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="objectSceneEvent(4)">图像5</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="objectSceneEvent(5)">图像6</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="objectSceneEvent(6)">图像7</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="objectSceneEvent(7)">图像8</a>
+            </li>
+        </ul>
+        <div class="b-dics" style="width: 80%; margin: auto;">
+   
+            <img src="./static/images/levels/Result1_LOD0.png" alt="LOD0">
+            <img src="./static/images/levels/Result1_LOD1.png" alt="LOD1">
+            <img src="./static/images/levels/Result1_LOD2.png" alt="LOD2">
+        </div>
+      </div>
+    </div>    
+  </div>
+</section>
+
+
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            我们感谢<a href="https://nerfies.github.io/">Nerfies</a> 和 <a href="https://github.com/city-super/city-super.github.io/">CitySuper</a> 的作者们慷慨的提供了网页的模板。
+          </p>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
